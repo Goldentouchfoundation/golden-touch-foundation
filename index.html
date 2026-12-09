@@ -124,6 +124,19 @@ h1 span{color:#f5d47f}
  #contact .contact-grid,.contact-card{display:grid;visibility:visible;opacity:1}
  #contact .contact-card .contact-link,#contact .contact-card .contact-call{display:inline-flex;visibility:visible;opacity:1}
 }
+
+/* National Executive Director profile */
+.leadership-section{padding:96px 0;background:linear-gradient(135deg,#fffaf3 0%,#f5edf8 100%)}
+.leader-card{display:grid;grid-template-columns:minmax(240px,340px) minmax(0,1fr);max-width:1080px;margin:0 auto;background:#fff;border:1px solid #eadcf0;border-radius:26px;overflow:hidden;box-shadow:0 22px 60px rgba(76,43,112,.13)}
+.leader-photo{display:block;width:100%;height:100%;min-height:560px;object-fit:cover;object-position:center top;border-right:5px solid #e5b943}
+.leader-info{padding:clamp(25px,4vw,46px)}
+.leader-info h3{margin:12px 0 8px;color:#4c2b70;font-size:clamp(1.65rem,3vw,2.2rem);line-height:1.15}
+.leader-role{color:#9b668e;font-weight:800;line-height:1.5;margin:0 0 22px}
+.leader-info p{color:#66586e;line-height:1.8;margin:0 0 15px}
+.leader-contact{display:inline-flex;margin-top:8px;padding:12px 21px;border-radius:999px;background:linear-gradient(115deg,#f0cc72,#e6b344);color:#3e2856;text-decoration:none;font-weight:800}
+.leader-contact:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(185,137,43,.24)}
+@media(max-width:700px){.leadership-section{padding:70px 0}.leader-card{grid-template-columns:1fr}.leader-photo{height:390px;min-height:0;max-height:440px;border-right:0;border-bottom:5px solid #e5b943}.leader-info{padding:25px}.leader-info p{font-size:.95rem}}
+
 </style>
 <script type="application/ld+json">
 {
@@ -144,7 +157,7 @@ h1 span{color:#f5d47f}
 <header class="site-header"><div class="wrap nav-wrap">
 <a class="brand" href="#home" aria-label="Golden Touch Foundation home"><svg class="brand-emblem" viewBox="0 0 120 76" role="img" aria-label="Golden Touch Foundation emblem" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gtGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7dc8b"/><stop offset="1" stop-color="#c18d24"/></linearGradient></defs><circle cx="60" cy="36" r="29" fill="none" stroke="url(#gtGold)" stroke-width="4"/><path d="M35 45c8-8 14-11 21-10 4 1 6 5 4 8-3 5-10 7-16 12-4 3-8 2-11-1-3-3-2-6 2-9Z" fill="#6b438c"/><path d="M85 45c-8-8-14-11-21-10-4 1-6 5-4 8 3 5 10 7 16 12 4 3 8 2 11-1 3-3 2-6-2-9Z" fill="#e78eae"/><path d="M60 14v10M60 49v11M38 36h8M74 36h8" stroke="#d3a43b" stroke-width="2.5" stroke-linecap="round"/><path d="M50 30c3-5 7-7 10-7s7 2 10 7" fill="none" stroke="#d3a43b" stroke-width="2.5" stroke-linecap="round"/><path d="M53 59q7 5 14 0" fill="none" stroke="#d3a43b" stroke-width="2.5" stroke-linecap="round"/><path d="M60 3l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#e6bd5c"/></svg><span class="brand-name">Golden Touch Foundation<small>For a Happy Child</small></span></a>
 <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-<nav class="nav-links" aria-label="Main navigation"><a href="#about">Who We Are</a><a href="#mission">Our Mission</a><a href="#work">Our Focus</a><a href="#values">Our Values</a><a class="nav-cta" href="#contact" aria-label="Contact Golden Touch Foundation">Contact Us&nbsp; ↗</a><div class="mobile-nav-contacts" aria-label="Official phone contacts"><a href="tel:+254742788757"><strong>National Executive Director</strong><span>+254 742 788 757</span></a><a href="tel:+254722744226"><strong>President</strong><span>+254 722 744 226</span></a></div></nav>
+<nav class="nav-links" aria-label="Main navigation"><a href="#about">Who We Are</a><a href="#mission">Our Mission</a><a href="#work">Our Focus</a><a href="#values">Our Values</a><a href="#leadership">Leadership</a><a class="nav-cta" href="#contact" aria-label="Contact Golden Touch Foundation">Contact Us&nbsp; ↗</a><div class="mobile-nav-contacts" aria-label="Official phone contacts"><a href="tel:+254742788757"><strong>National Executive Director</strong><span>+254 742 788 757</span></a><a href="tel:+254722744226"><strong>President</strong><span>+254 722 744 226</span></a></div></nav>
 </div></header>
 <main>
 <section class="hero" id="home"><div class="wrap"><div class="hero-inner"><span class="eyebrow">A brighter tomorrow starts today</span><h1>Every child deserves a <span>golden future.</span></h1><p>We stand for children's rights, champion their wellbeing and work towards a world where every child can grow up safe, valued and full of possibility.</p><div class="hero-actions"><a class="button" href="#contact">Contact Us&nbsp; ↗</a><a class="button-outline" href="#work">Explore Our Work</a></div><div class="hero-note"><span class="dot"></span> Protecting childhood. Inspiring possibility. Creating change.</div></div></div></section>
@@ -171,6 +184,27 @@ h1 span{color:#f5d47f}
 <article class="focus-card"><div class="focus-icon">◎</div><h3>Equal Opportunity</h3><p>Encouraging inclusion, fairness and a chance for every child to thrive.</p></article>
 </div></div></section>
 <section class="section values" id="values"><div class="wrap"><div class="section-head"><span class="eyebrow">What guides us</span><h2>Our values shape every step.</h2><p>The principles that guide how we stand with children, families and communities.</p></div><div class="value-grid"><article class="value-card"><h3>Compassion</h3><p>We listen, care and act with empathy.</p></article><article class="value-card"><h3>Integrity</h3><p>We aim to be honest, responsible and accountable.</p></article><article class="value-card"><h3>Equality</h3><p>We believe every child deserves respect and opportunity.</p></article><article class="value-card"><h3>Respect</h3><p>We honour the dignity, voice and individuality of every child.</p></article><article class="value-card"><h3>Partnership</h3><p>We believe lasting progress comes from working together.</p></article><article class="value-card"><h3>Commitment</h3><p>We remain dedicated to children's rights and welfare.</p></article></div></div></section>
+<section class="leadership-section" id="leadership">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Our leadership</span>
+      <h2>Meet Our National Executive Director</h2>
+      <p>Dedicated leadership, responsible stewardship and commitment to children's rights and welfare.</p>
+    </div>
+    <article class="leader-card">
+      <img class="leader-photo" src="/images/phanus-kundu.jpg" alt="Dr. Phanus Nalondo Kundu, National Executive Director" loading="lazy">
+      <div class="leader-info">
+        <span class="eyebrow">National leadership</span>
+        <h3>Dr. Phanus Nalondo Kundu</h3>
+        <div class="leader-role">National Executive Director, Golden Touch For A Happy Child Foundation</div>
+        <p>Dr. Phanus Nalondo Kundu is a Kenyan public administrator, educator, and community development leader serving as the National Executive Director and Director of Finance at the Golden Touch For A Happy Child Foundation. In this capacity, he guides the foundation’s strategic vision, financial stewardship, and grassroots programs dedicated to child welfare, youth empowerment, and strengthening vulnerable families across Kenya.</p>
+        <p>Alongside his nonprofit leadership, Dr. Kundu brings extensive experience in national governance and higher education. He serves as Chief of Staff at the Ministry of Environment, Climate Change and Forestry and has held senior advisory and Chief of Staff roles within the Ministry of Health. Previously, he spent over a decade as an Administrative Assistant and Lecturer at Kisii University, teaching courses in Political Science, International Relations, Foreign Policy, and Community Development.</p>
+        <p>Dr. Kundu holds a PhD in Organizational Leadership from Northwestern Christian University, an MPhil in International Relations and Diplomacy, and a Bachelor’s degree in Government and Public Administration from Moi University, where he is also pursuing a PhD in Political Science and Government. His academic research focuses on peacebuilding, civil society conflict resolution in arid and semi-arid regions, and regional integration under the East African Common Market Protocol.</p>
+        <a class="leader-contact" href="tel:+254742788757">Contact National Executive Director ↗</a>
+      </div>
+    </article>
+  </div>
+</section>
 <section class="section"><div class="wrap"><div class="join-panel"><div><h2>Be part of a brighter future.</h2><p>Change grows when people come together. Join the conversation, explore partnership opportunities and stand with us for children's rights and welfare.</p></div><a class="button" href="#contact">Contact Us&nbsp; ↗</a></div></div></section>
 <section class="section" id="contact"><div class="wrap"><div class="section-head"><span class="eyebrow">Start a conversation</span><h2>Contact Golden Touch Foundation.</h2><p>Speak with our leadership team about child protection, children’s rights, community support, volunteering and partnership opportunities. Every conversation can help create a brighter future for a child.</p></div><div class="contact-grid"><div class="contact-card"><h3>National Executive Director</h3><p><strong>Phanus Nalondo Kundu</strong><br>Golden Touch For A Happy Child Foundation</p><p><a class="contact-link" href="tel:+254742788757">+254 742 788 757</a></p><a class="button contact-call" href="tel:+254742788757">Call National Executive Director</a></div><div class="contact-card"><h3>President</h3><p><strong>Davis Kipyego Naibei</strong><br>Golden Touch For A Happy Child Foundation</p><p><a class="contact-link" href="tel:+254722744226">+254 722 744 226</a></p><a class="button contact-call" href="tel:+254722744226">Call President</a></div><div class="contact-card"><h3>Work with us</h3><p>Interested in supporting our mission, volunteering or exploring a partnership? We would be glad to hear from you.</p><a class="contact-link" href="tel:+254742788757">Call our team: +254 742 788 757 ↗</a><br><a class="contact-link" href="tel:+254722744226">Call our team: +254 722 744 226 ↗</a></div><div class="contact-card"><h3>Find us online</h3><p>Our official website is:</p><a class="contact-link" href="https://goldentouchfoundation.co.ke">goldentouchfoundation.co.ke ↗</a></div></div></div></section>
 </main>
