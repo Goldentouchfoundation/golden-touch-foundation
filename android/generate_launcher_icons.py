@@ -64,16 +64,16 @@ for root, kind in ROOTS:
     adaptive = root / "mipmap-anydpi-v26"
     adaptive.mkdir(parents=True, exist_ok=True)
     (adaptive / "ic_launcher.xml").write_text(
-        '<?xml version="1.0" encoding="utf-8"?>\\n'
-        '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\\n'
-        ' <background android:drawable="@color/ic_launcher_background"/>\\n'
-        ' <foreground android:drawable="@drawable/ic_launcher_foreground"/>\\n'
-        '</adaptive-icon>\\n', encoding="utf-8")
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
+        ' <background android:drawable="@color/ic_launcher_background"/>\n'
+        ' <foreground android:drawable="@drawable/ic_launcher_foreground"/>\n'
+        '</adaptive-icon>\n', encoding="utf-8")
     values = root / "values"
     values.mkdir(parents=True, exist_ok=True)
     bg = "#005E4B" if is_public else "#FFFFFF"
     (values / "ic_launcher_background.xml").write_text(
-        '<?xml version="1.0" encoding="utf-8"?>\\n'
-        f'<resources><color name="ic_launcher_background">{bg}</color></resources>\\n',
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        f'<resources><color name="ic_launcher_background">{bg}</color></resources>\n',
         encoding="utf-8")
 print("Generated emerald public app icon and unchanged white admin app icon from the official logo.")
