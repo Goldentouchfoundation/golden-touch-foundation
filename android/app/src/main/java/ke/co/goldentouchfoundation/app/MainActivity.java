@@ -127,8 +127,16 @@ public class MainActivity extends Activity {
     if (web != null) web.loadUrl(HOME);
   }
 
+  private void showStartupError() {
+    TextView message = text("Golden Touch could not start its in-app browser. Please update Android System WebView and Google Chrome, then try again. Tap here to open the website in your browser.", 16, Color.rgb(76, 43, 112));
+    message.setPadding(36, 48, 36, 48);
+    message.setOnClickListener(v -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(HOME))));
+    setContentView(message);
+  }
+
   @Override public void onCreate(Bundle state) {
     super.onCreate(state);
+    try {
     getWindow().setStatusBarColor(Color.rgb(76, 43, 112));
     getWindow().setNavigationBarColor(Color.rgb(56, 32, 79));
     buildScreen();
@@ -216,6 +224,9 @@ public class MainActivity extends Activity {
     });
 
     loadAdmin();
+    } catch (RuntimeException startupError) {
+      showStartupError();
+    }
   }
 
   @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
