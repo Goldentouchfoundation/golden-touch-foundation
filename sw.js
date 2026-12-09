@@ -1,5 +1,5 @@
-const CACHE_NAME = "golden-touch-v6";
-const CORE = ["/", "/index.html", "/manifest.json", "/favicon.svg", "/images/phanus-kundu.webp"];
+const CACHE_NAME = "golden-touch-v7";
+const CORE = ["/", "/index.html", "/manifest.json", "/favicon.svg", "/images/golden-touch-foundation-logo.webp", "/images/phanus-kundu.webp"];
 
 self.addEventListener("install", event => {
   event.waitUntil(

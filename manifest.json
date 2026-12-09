@@ -9,9 +9,9 @@
   "theme_color": "#4c2b70",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "/images/golden-touch-foundation-logo.webp",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/webp",
       "purpose": "any"
     }
   ]
