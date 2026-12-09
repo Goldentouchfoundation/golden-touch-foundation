@@ -2,7 +2,7 @@ from pathlib import Path
 from urllib.request import urlopen
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent
 RES = ROOT / "app" / "src" / "main" / "res"
 SOURCE_URL = "https://raw.githubusercontent.com/Goldentouchfoundation/golden-touch-foundation/main/images/golden-touch-foundation-logo.webp"
 SOURCE = ROOT / "official-foundation-logo.webp"
