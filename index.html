@@ -145,6 +145,9 @@ h1 span{color:#f5d47f}
 
 /* Supabase-powered public intake forms */
 .intake-section{background:linear-gradient(135deg,#fffaf3,#f5edf8)}.intake-form{max-width:850px;background:#fff;border:1px solid #eee2ef;border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 18px 45px rgba(76,43,112,.09)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.intake-form label{display:grid;gap:7px;color:#4c2b70;font-weight:700;font-size:.9rem}.intake-form .full{grid-column:1/-1}.intake-form input,.intake-form select,.intake-form textarea{width:100%;border:1px solid #e5d8e9;border-radius:11px;padding:12px 13px;background:#fffafc;color:#30243d;font:inherit;min-width:0}.intake-form input:focus,.intake-form select:focus,.intake-form textarea:focus{outline:3px solid #70459a25;border-color:#70459a}.intake-form button{border:0;cursor:pointer;margin-top:18px}.intake-form button:disabled{opacity:.65;cursor:wait}.form-status{min-height:1.5em;margin:12px 0 0;color:#4c2b70;font-weight:700}.form-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}@media(max-width:600px){.form-grid{grid-template-columns:1fr}.intake-form .full{grid-column:auto}}
+
+/* Admin-published news and blog stories */
+.news-section{padding:86px 0;background:#f7f4ec}.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.news-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 12px 34px rgba(18,61,50,.07)}.news-card img{width:100%;height:210px;object-fit:cover;display:block;background:#e8e2d8}.news-card-body{padding:22px}.news-kicker{color:var(--forest2);font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.news-card h3{color:var(--forest);font-size:1.25rem;line-height:1.25;margin:9px 0}.news-card p{color:var(--muted);margin:0 0 14px}.news-card details summary{color:var(--forest2);font-weight:800;cursor:pointer}.news-card details p{margin-top:12px;white-space:pre-wrap}.news-date{font-size:.8rem;color:var(--muted)}.news-empty{padding:24px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);text-align:center}@media(max-width:850px){.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.news-grid{grid-template-columns:1fr}.news-card img{height:220px}}
 </style>
 <script type="application/ld+json">
 {
@@ -164,7 +167,7 @@ h1 span{color:#f5d47f}
 <header class="site-header"><div class="wrap nav-wrap">
 <a class="brand" href="./" aria-label="Golden Touch Foundation home"><img class="brand-emblem" src="/images/golden-touch-foundation-logo.webp" alt="Golden Touch For A Happy Child Foundation — Protecting Children’s Rights and Welfare" decoding="async"></a>
 <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-<nav class="nav-links" aria-label="Main navigation"><a href="#about">Who We Are</a><a href="#mission">Our Mission</a><a href="#work">Our Focus</a><a href="#values">Our Values</a><a href="#leadership">Leadership</a><a class="nav-cta" href="#contact" aria-label="Contact Golden Touch Foundation">Contact Us&nbsp; ↗</a><button id="install-app" type="button" hidden>Install App ↓</button></nav>
+<nav class="nav-links" aria-label="Main navigation"><a href="#about">Who We Are</a><a href="#mission">Our Mission</a><a href="#work">Our Focus</a><a href="#values">Our Values</a><a href="#leadership">Leadership</a><a href="#news">News &amp; Stories</a><a class="nav-cta" href="#contact" aria-label="Contact Golden Touch Foundation">Contact Us&nbsp; ↗</a><button id="install-app" type="button" hidden>Install App ↓</button></nav>
 </div></header>
 <main>
 <section class="hero" id="home"><div class="wrap"><div class="hero-inner"><span class="eyebrow">A brighter tomorrow starts today</span><h1>Every child deserves a <span>golden future.</span></h1><p>We stand for children's rights, champion their wellbeing and work towards a world where every child can grow up safe, valued and full of possibility.</p><div class="hero-actions"><a class="button" href="#contact">Contact Us&nbsp; ↗</a><a class="button-outline" href="#work">Explore Our Work</a></div><div class="hero-note"><span class="dot"></span> Protecting childhood. Inspiring possibility. Creating change.</div></div></div></section>
@@ -181,6 +184,11 @@ h1 span{color:#f5d47f}
 <article class="story-card"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=85" alt="A student learning in a classroom" loading="lazy"><div class="story-copy"><span class="story-kicker">Learning</span><h3>Open doors through education.</h3><p>Opportunity begins when every child can learn.</p></div></article>
 <article class="story-card"><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=85" alt="Children sharing a joyful moment outdoors" loading="lazy"><div class="story-copy"><span class="story-kicker">Community</span><h3>Stronger together for children.</h3><p>Families, communities and partners all have a part to play.</p></div></article>
 </div></div></section>
+
+<section class="news-section" id="news"><div class="wrap">
+ <div class="section-head"><span class="eyebrow">Latest from Golden Touch</span><h2>News, stories &amp; updates.</h2><p>Updates and stories shared by the Golden Touch Foundation team.</p></div>
+ <div id="published-articles" class="news-grid"><div class="news-empty">Loading the latest foundation updates…</div></div>
+</div></section>
 <div class="promise-strip"><div class="wrap promise-inner"><div class="promise-item"><span>✦</span> Children's rights first</div><div class="promise-item"><span>♡</span> Care with dignity</div><div class="promise-item"><span>◎</span> Inclusion for every child</div><div class="promise-item"><span>✳</span> Hope for the future</div></div></div>
 
 <section class="mission-band" id="mission"><div class="wrap mission-inner"><div><span class="eyebrow">Our purpose</span><h2>Children at the heart of everything.</h2></div><div class="mission-statement">Our mission is to protect children's rights and welfare, helping every child to live with safety, dignity, hope and opportunity.</div></div></section>
@@ -230,6 +238,16 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.
 // SUPABASE INTAKE INTEGRATION
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const supabase = createClient('https://dksphnnczgcsewesetok.supabase.co','sb_publishable_uKE-xRExmY1BhdeXtAb2HQ_MhEsDLnn');
+const escapeArticle=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function loadPublishedArticles(){
+ const target=document.getElementById('published-articles');if(!target)return;
+ const {data,error}=await supabase.from('articles').select('id,title,excerpt,content,category,image_url,image_alt,published_at,created_at').eq('status','published').order('published_at',{ascending:false}).limit(12);
+ if(error){target.innerHTML='<div class="news-empty">Foundation updates are temporarily unavailable. Please check back soon.</div>';console.error('Unable to load articles:',error);return;}
+ if(!data?.length){target.innerHTML='<div class="news-empty">New foundation news and stories will appear here soon.</div>';return;}
+ target.innerHTML=data.map(a=>'<article class="news-card">'+(a.image_url?'<img src="'+escapeArticle(a.image_url)+'" alt="'+escapeArticle(a.image_alt||a.title)+'" loading="lazy">':'')+'<div class="news-card-body"><span class="news-kicker">'+escapeArticle(a.category)+'</span><h3>'+escapeArticle(a.title)+'</h3><div class="news-date">'+escapeArticle(new Date(a.published_at||a.created_at).toLocaleDateString())+'</div>'+(a.excerpt?'<p>'+escapeArticle(a.excerpt)+'</p>':'')+'<details><summary>Read full story</summary><p>'+escapeArticle(a.content)+'</p></details></div></article>').join('');
+}
+loadPublishedArticles();
+
 function wireForm(id, table, mapValues, successText) {
  const form=document.getElementById(id); if(!form) return;
  const status=form.querySelector('.form-status'); const button=form.querySelector('button[type="submit"]');
