@@ -1,4 +1,4 @@
-name: Build Golden Touch Android APK
+name: Build Golden Touch Android APKs
 
 on:
   workflow_dispatch:
@@ -25,7 +25,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Generate launcher icons from official Golden Touch logo
+      - name: Generate official Golden Touch launcher icons
         run: |
           python -m pip install --upgrade pip pillow
           python android/generate_launcher_icons.py
@@ -37,14 +37,27 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Build debug APK
+      - name: Build both Android apps
         run: gradle -p android assembleDebug
-      - name: Verify launcher resources in APK
+      - name: Verify APK packages and launcher branding
         run: |
-          APK=android/app/build/outputs/apk/debug/app-debug.apk
-          test -s "$APK"
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -E "application-label|application-icon"
-      - name: Upload APK
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          ADMIN="android/app/build/outputs/apk/debug/app-debug.apk"
+          PUBLIC="android/publicApp/build/outputs/apk/debug/publicApp-debug.apk"
+          test -s "$ADMIN"
+          test -s "$PUBLIC"
+          "$AAPT" dump badging "$ADMIN" | grep "package: name='ke.co.goldentouchfoundation.admin'"
+          "$AAPT" dump badging "$ADMIN" | grep "application-label:'Golden Touch Admin'"
+          "$AAPT" dump badging "$PUBLIC" | grep "package: name='ke.co.goldentouchfoundation.publicapp'"
+          "$AAPT" dump badging "$PUBLIC" | grep "application-label:'Golden Touch Foundation'"
+      - name: Upload public foundation APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-touch-foundation-public-v1.0.0
+          path: android/publicApp/build/outputs/apk/debug/publicApp-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload admin APK
         uses: actions/upload-artifact@v4
         with:
           name: golden-touch-admin-v1.0.5
