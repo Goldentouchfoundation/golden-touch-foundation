@@ -1,4 +1,4 @@
-const CACHE_NAME = "golden-touch-v8";
+const CACHE_NAME = "golden-touch-v9";
 const CORE = ["/", "/index.html", "/manifest.json", "/favicon.svg", "/images/golden-touch-foundation-logo.webp", "/images/phanus-kundu.webp"];
 
 self.addEventListener("install", event => {
@@ -23,6 +23,8 @@ self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  // Do not cache authenticated admin portal responses.
+  if (url.pathname.startsWith("/admin/")) return;
 
   if (request.mode === "navigate") {
     event.respondWith(
