@@ -21,6 +21,32 @@
 @media(max-width:700px){.topbar .wrap{justify-content:center;text-align:center}.nav-wrap{height:72px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--cream);padding:20px 5% 25px;border-bottom:1px solid var(--line);box-shadow:0 18px 30px #123d3214;flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links a{padding:12px 4px;font-size:1rem}.nav-links .nav-cta{text-align:center;margin-top:10px}.hero{min-height:620px}.hero:before{background:linear-gradient(90deg,rgba(10,42,34,.94),rgba(14,54,43,.72)),url("https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1000&q=80") center/cover}.hero-inner{padding:78px 0 85px}.hero-note{margin-top:42px}.section{padding:70px 0}.about-grid,.mission-inner,.contact-grid{grid-template-columns:1fr;gap:35px}.art-card{min-height:320px;order:2}.mission-inner{gap:20px}.mission-statement{padding-left:20px}.focus-grid{gap:12px}.focus-card{padding:20px 17px;min-height:220px}.value-grid{grid-template-columns:1fr}.join-panel{padding:32px 25px;align-items:flex-start;flex-direction:column}.footer-grid{grid-template-columns:1fr 1fr;gap:28px}.footer-grid>div:first-child{grid-column:1/-1}.mobile-cta{display:block;position:fixed;bottom:12px;left:12px;right:12px;z-index:30;text-align:center;background:var(--gold);color:var(--forest);padding:13px;border-radius:999px;text-decoration:none;font-weight:900;box-shadow:0 8px 30px #0003}.footer{padding-bottom:90px}}
 @media(max-width:390px){.focus-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.footer-grid>div:first-child{grid-column:auto}.brand-name{font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Image-led editorial upgrade */
+.visual-stories{background:#fff;padding:86px 0}
+.story-grid{display:grid;grid-template-columns:1.15fr .85fr .85fr;gap:18px}
+.story-card{position:relative;min-height:340px;border-radius:24px;overflow:hidden;background:#dce8df;isolation:isolate;box-shadow:0 16px 42px rgba(18,61,50,.10)}
+.story-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.story-card:hover img{transform:scale(1.06)}
+.story-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,35,28,.9),rgba(7,35,28,.02) 75%);z-index:-1}
+.story-copy{position:absolute;left:24px;right:24px;bottom:23px;color:white}
+.story-kicker{color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.story-copy h3{font-size:1.45rem;line-height:1.18;margin:8px 0 5px;color:white}
+.story-copy p{font-size:.88rem;color:#e2eee7;margin:0;max-width:330px}
+.story-card.featured{min-height:420px}
+.story-card:not(.featured){margin-top:40px;min-height:340px}
+.section-intro{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}
+.section-intro .section-head{margin:0}
+.section-intro-note{max-width:270px;color:var(--muted);font-size:.9rem}
+.promise-strip{background:#f4f0e4;border-top:1px solid #e8e2d2;border-bottom:1px solid #e8e2d2;padding:25px 0}
+.promise-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+.promise-item{display:flex;align-items:center;gap:10px;color:var(--forest);font:700 .9rem Manrope,sans-serif}
+.promise-item span{color:#b58a32;font-size:1.2rem}
+.hero-inner{animation:riseIn .8s ease both}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.story-grid{grid-template-columns:1fr 1fr}.story-card.featured{grid-column:1/-1;min-height:360px}.story-card:not(.featured){margin-top:0}}
+@media(max-width:560px){.visual-stories{padding:65px 0}.story-grid{grid-template-columns:1fr}.story-card.featured,.story-card:not(.featured){grid-column:auto;min-height:300px}.section-intro{display:block}.section-intro-note{margin-top:12px}.promise-inner{justify-content:center}.promise-item{font-size:.82rem}}
+
 </style>
 </head>
 <body>
@@ -36,6 +62,17 @@
 <div class="art-card" aria-label="Illustration representing care and protection for children"><svg viewBox="0 0 520 390" role="img" aria-label="Abstract illustration of a caring adult and child beneath a protective golden sun"><circle cx="370" cy="102" r="68" fill="#f3c969"/><circle cx="370" cy="102" r="91" fill="none" stroke="#d6b65e" stroke-width="2" stroke-dasharray="5 10"/><path d="M45 330 Q145 250 255 320 T500 300 V390 H45Z" fill="#bfd8c5"/><path d="M88 340 Q120 235 230 226 Q305 218 344 340" fill="#1d5947"/><circle cx="206" cy="145" r="48" fill="#9c6849"/><path d="M159 145 Q158 78 217 88 Q255 96 253 145 Q225 119 205 119 Q183 120 159 145" fill="#263d32"/><path d="M160 211 Q205 183 250 213 Q287 241 292 340 H115 Q119 250 160 211" fill="#f3c969"/><circle cx="324" cy="209" r="35" fill="#b77d5b"/><path d="M290 205 Q289 158 332 164 Q364 169 359 207 Q335 188 315 190Z" fill="#263d32"/><path d="M292 251 Q329 225 362 252 Q388 278 390 340 H266 Q267 276 292 251" fill="#e5a7a0"/><path d="M240 240 Q270 252 295 269" fill="none" stroke="#9c6849" stroke-width="17" stroke-linecap="round"/><path d="M110 70 l8 18 19 3-14 13 3 19-16-9-17 9 4-19-14-13 19-3Z" fill="#f3c969"/><path d="M435 235 l6 13 14 2-10 10 2 14-12-7-12 7 3-14-10-10 14-2Z" fill="#fff" opacity=".8"/></svg><div class="art-tag">Every child. Every possibility.</div></div>
 <div class="split-copy"><span class="eyebrow">Who we are</span><h2>A world where every child can thrive.</h2><p>Golden Touch Foundation is committed to protecting children and improving their lives. We believe every child deserves dignity, safety, care, education and the opportunity to shape their own future.</p><p>We bring people together around one shared belief: children’s rights and welfare must always matter.</p><ul class="check-list"><li><span class="check">✓</span><span>Put children's rights, safety and dignity first.</span></li><li><span class="check">✓</span><span>Promote care, inclusion and equal opportunities.</span></li><li><span class="check">✓</span><span>Encourage communities and partners to stand up for children.</span></li></ul></div>
 </div></section>
+
+<section class="visual-stories" aria-label="Our commitment in action">
+<div class="wrap">
+<div class="section-intro"><div class="section-head"><span class="eyebrow">A childhood full of possibility</span><h2>Every child deserves to feel safe, seen and supported.</h2><p>Our commitment begins with listening to children and putting their rights, dignity and wellbeing first.</p></div><p class="section-intro-note">We believe meaningful change is built through care, community and lasting partnerships.</p></div>
+<div class="story-grid">
+<article class="story-card featured"><img src="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=1200&q=85" alt="Children learning and playing together" loading="lazy"><div class="story-copy"><span class="story-kicker">Childhood &amp; protection</span><h3>A safe place to grow. A voice that matters.</h3><p>Every child deserves protection, respect and the chance to be heard.</p></div></article>
+<article class="story-card"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=85" alt="A student learning in a classroom" loading="lazy"><div class="story-copy"><span class="story-kicker">Learning</span><h3>Open doors through education.</h3><p>Opportunity begins when every child can learn.</p></div></article>
+<article class="story-card"><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=85" alt="Children sharing a joyful moment outdoors" loading="lazy"><div class="story-copy"><span class="story-kicker">Community</span><h3>Stronger together for children.</h3><p>Families, communities and partners all have a part to play.</p></div></article>
+</div></div></section>
+<div class="promise-strip"><div class="wrap promise-inner"><div class="promise-item"><span>✦</span> Children's rights first</div><div class="promise-item"><span>♡</span> Care with dignity</div><div class="promise-item"><span>◎</span> Inclusion for every child</div><div class="promise-item"><span>✳</span> Hope for the future</div></div></div>
+
 <section class="mission-band" id="mission"><div class="wrap mission-inner"><div><span class="eyebrow">Our purpose</span><h2>Children at the heart of everything.</h2></div><div class="mission-statement">Our mission is to protect children's rights and welfare, helping every child to live with safety, dignity, hope and opportunity.</div></div></section>
 <section class="section" id="work"><div class="wrap"><div class="section-head center"><span class="eyebrow">What matters to us</span><h2>Building a better world for children</h2><p>Our focus is rooted in the rights, needs and potential of every child.</p></div><div class="focus-grid">
 <article class="focus-card"><div class="focus-icon">♡</div><h3>Child Protection</h3><p>Championing safe environments and protection from abuse, neglect and exploitation.</p></article>
