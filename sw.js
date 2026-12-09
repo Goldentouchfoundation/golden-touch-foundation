@@ -1,4 +1,4 @@
-const CACHE_NAME = "golden-touch-v1";
+const CACHE_NAME = "golden-touch-v2";
 const CORE = ["/", "/index.html", "/manifest.json", "/favicon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)));
