@@ -1,4 +1,4 @@
-package ke.co.goldentouchfoundation.app;
+package ke.co.goldentouchfoundation.publicapp;
 
 import android.app.Activity;
 import android.os.Bundle;
