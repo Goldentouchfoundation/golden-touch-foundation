@@ -64,7 +64,7 @@ body{background:var(--cream);color:var(--ink)}
 .brand-name small{color:#a16b91}
 .nav-links a{color:#594769}
 .nav-links a:hover{color:#bd7b9c}
-.nav-links .nav-cta,.button,.mobile-cta{background:linear-gradient(115deg,#f0cc72,#e6b344);color:#3e2856;box-shadow:0 9px 22px rgba(185,137,43,.2)}
+#install-app{border:1px solid #e5b943;border-radius:999px;padding:10px 15px;background:#fff;color:#4c2b70;font:700 .88rem "DM Sans",sans-serif;cursor:pointer}#install-app[hidden]{display:none}.nav-links .nav-cta,.button,.mobile-cta{background:linear-gradient(115deg,#f0cc72,#e6b344);color:#3e2856;box-shadow:0 9px 22px rgba(185,137,43,.2)}
 .nav-links .nav-cta:hover,.button:hover{box-shadow:0 13px 26px rgba(185,137,43,.28)}
 .hero{background:#42255f}
 .hero:before{background:linear-gradient(90deg,rgba(54,29,78,.97) 0%,rgba(82,43,111,.87) 53%,rgba(91,49,113,.42) 100%),url("https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2000&q=85") center/cover}
@@ -164,7 +164,7 @@ h1 span{color:#f5d47f}
 <header class="site-header"><div class="wrap nav-wrap">
 <a class="brand" href="./" aria-label="Golden Touch Foundation home"><img class="brand-emblem" src="/images/golden-touch-foundation-logo.webp" alt="Golden Touch For A Happy Child Foundation — Protecting Children’s Rights and Welfare" decoding="async"></a>
 <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-<nav class="nav-links" aria-label="Main navigation"><a href="#about">Who We Are</a><a href="#mission">Our Mission</a><a href="#work">Our Focus</a><a href="#values">Our Values</a><a href="#leadership">Leadership</a><a class="nav-cta" href="#contact" aria-label="Contact Golden Touch Foundation">Contact Us&nbsp; ↗</a></nav>
+<nav class="nav-links" aria-label="Main navigation"><a href="#about">Who We Are</a><a href="#mission">Our Mission</a><a href="#work">Our Focus</a><a href="#values">Our Values</a><a href="#leadership">Leadership</a><a class="nav-cta" href="#contact" aria-label="Contact Golden Touch Foundation">Contact Us&nbsp; ↗</a><button id="install-app" type="button" hidden>Install App ↓</button></nav>
 </div></header>
 <main>
 <section class="hero" id="home"><div class="wrap"><div class="hero-inner"><span class="eyebrow">A brighter tomorrow starts today</span><h1>Every child deserves a <span>golden future.</span></h1><p>We stand for children's rights, champion their wellbeing and work towards a world where every child can grow up safe, valued and full of possibility.</p><div class="hero-actions"><a class="button" href="#contact">Contact Us&nbsp; ↗</a><a class="button-outline" href="#work">Explore Our Work</a></div><div class="hero-note"><span class="dot"></span> Protecting childhood. Inspiring possibility. Creating change.</div></div></div></section>
@@ -223,7 +223,7 @@ document.getElementById("year").textContent=new Date().getFullYear();
 const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector(".nav-links");
 toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");toggle.textContent=open?"×":"☰"});
 nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.textContent="☰"}));
-if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}\nlet deferredInstallPrompt;const installAppButton=document.getElementById("install-app");window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;installAppButton.hidden=false;});installAppButton.addEventListener("click",async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;installAppButton.hidden=true;});window.addEventListener("appinstalled",()=>{installAppButton.hidden=true;});
 </script>
 
 <script type="module">
