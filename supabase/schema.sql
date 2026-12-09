@@ -18,9 +18,29 @@ create table if not exists public.site_settings(id uuid primary key default gen_
 create table if not exists public.audit_logs(id uuid primary key default gen_random_uuid(),actor_id uuid,actor_email text,action text not null,table_name text not null,record_id text,created_at timestamptz not null default now());
 create or replace function public.audit_foundation_change() returns trigger language plpgsql security definer set search_path=public as $$ declare rid text; begin if TG_OP='DELETE' then rid:=OLD.id::text; else rid:=NEW.id::text; end if; insert into public.audit_logs(actor_id,actor_email,action,table_name,record_id) values(auth.uid(),auth.jwt()->>'email',TG_OP,TG_TABLE_NAME,rid); if TG_OP='DELETE' then return OLD; else return NEW; end if; end; $$;
 do $$ declare t text; begin foreach t in array array['site_pages','projects','stories','events','team_members','impact_metrics','donations','volunteer_applications','contact_messages','documents','gallery_items','site_settings','admin_users'] loop execute format('drop trigger if exists audit_change on public.%I',t); execute format('create trigger audit_change after insert or update or delete on public.%I for each row execute function public.audit_foundation_change()',t); end loop; end $$;
-do $$ declare t text; begin foreach t in array array['admin_users','site_pages','projects','stories','events','team_members','impact_metrics','donations','volunteer_applications','contact_messages','documents','gallery_items','site_settings','audit_logs'] loop execute format('alter table public.%I enable row level security',t); execute format('drop policy if exists admin_select on public.%I',t); execute format('create policy admin_select on public.%I for select to authenticated using(public.is_foundation_admin())',t); execute format('drop policy if exists admin_insert on public.%I',t); execute format('create policy admin_insert on public.%I for insert to authenticated with check(public.is_foundation_leader())',t); execute format('drop policy if exists admin_update on public.%I',t); execute format('create policy admin_update on public.%I for update to authenticated using(public.is_foundation_admin()) with check(public.is_foundation_admin())',t); execute format('drop policy if exists admin_delete on public.%I',t); execute format('create policy admin_delete on public.%I for delete to authenticated using(public.is_foundation_leader())',t); end loop; end $$;
+create or replace function public.is_foundation_content_manager() returns boolean language sql stable security definer set search_path=public as $$ select exists(select 1 from public.admin_users where id=auth.uid() and active and role in('national_executive_director','president','content_editor')); $$;
+create or replace function public.is_foundation_communications_manager() returns boolean language sql stable security definer set search_path=public as $$ select exists(select 1 from public.admin_users where id=auth.uid() and active and role in('national_executive_director','president','communications_officer')); $$;
+do $$ declare t text; begin foreach t in array array['admin_users','site_pages','projects','stories','events','team_members','impact_metrics','donations','volunteer_applications','contact_messages','documents','gallery_items','site_settings','audit_logs'] loop
+ execute format('alter table public.%I enable row level security',t);
+ execute format('drop policy if exists admin_select on public.%I',t);
+ execute format('drop policy if exists admin_insert on public.%I',t);
+ execute format('drop policy if exists admin_update on public.%I',t);
+ execute format('drop policy if exists admin_delete on public.%I',t);
+ execute format('drop policy if exists leaders_full_access on public.%I',t);
+ execute format('drop policy if exists editor_content_access on public.%I',t);
+ execute format('drop policy if exists communications_access on public.%I',t);
+end loop; end $$;
+do $$ declare t text; begin foreach t in array array['admin_users','site_pages','projects','stories','events','team_members','impact_metrics','donations','volunteer_applications','contact_messages','documents','gallery_items','site_settings','audit_logs'] loop
+ execute format('create policy leaders_full_access on public.%I for all to authenticated using(public.is_foundation_leader()) with check(public.is_foundation_leader())',t);
+end loop; end $$;
+do $$ declare t text; begin foreach t in array array['site_pages','projects','stories','events','team_members','impact_metrics','documents','gallery_items'] loop
+ execute format('create policy editor_content_access on public.%I for all to authenticated using(public.is_foundation_content_manager()) with check(public.is_foundation_content_manager())',t);
+end loop; end $$;
+do $$ declare t text; begin foreach t in array array['contact_messages','volunteer_applications','stories','events','gallery_items'] loop
+ execute format('create policy communications_access on public.%I for all to authenticated using(public.is_foundation_communications_manager()) with check(public.is_foundation_communications_manager())',t);
+end loop; end $$;
 drop policy if exists admin_self_select on public.admin_users;
-create policy admin_self_select on public.admin_users for select to authenticated using(id=auth.uid() or public.is_foundation_admin());
+create policy admin_self_select on public.admin_users for select to authenticated using(id=auth.uid() or public.is_foundation_leader());
 create policy public_read_pages on public.site_pages for select to anon,authenticated using(status='published');
 create policy public_read_projects on public.projects for select to anon,authenticated using(status='published');
 create policy public_read_stories on public.stories for select to anon,authenticated using(status='published');
