@@ -1,12 +1,12 @@
 {
-  "name": "Golden Touch Foundation",
+  "name": "Golden Touch For A Happy Child Foundation",
   "short_name": "Golden Touch",
   "description": "Protecting children's rights and promoting their welfare.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#fbfaf5",
-  "theme_color": "#123d32",
+  "background_color": "#fffaf3",
+  "theme_color": "#4c2b70",
   "icons": [
     {
       "src": "/favicon.svg",
